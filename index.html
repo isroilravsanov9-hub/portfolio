@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isroil Ravsanov — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f5f4f0;--white:#fff;--card:#fff;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1a22;--muted:#8a8a9a;--muted2:#5a5a6a;
+  --accent:#5b4af7;--accent2:#7c6af7;
+  --accent-light:rgba(91,74,247,0.08);--accent-light2:rgba(91,74,247,0.14);
+  --green:#16a34a;--red:#dc2626;
+  --shadow:0 2px 16px rgba(0,0,0,0.07);--shadow2:0 8px 40px rgba(0,0,0,0.1);
+}
+/* ── DARK MODE ── */
+[data-theme="dark"]{
+  --bg:#0d0d14;
+  --white:#13131e;
+  --card:#13131e;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --text:#eeedf5;
+  --muted:#5a5a72;
+  --muted2:#9090aa;
+  --accent:#7c6af7;
+  --accent2:#a78bfa;
+  --accent-light:rgba(124,106,247,0.1);
+  --accent-light2:rgba(124,106,247,0.18);
+  --green:#22c77e;
+  --red:#f87171;
+  --shadow:0 2px 16px rgba(0,0,0,0.35);
+  --shadow2:0 8px 40px rgba(0,0,0,0.5);
+}
+[data-theme="dark"] nav.stuck{background:rgba(13,13,20,.92)!important}
+[data-theme="dark"] #hero::before{background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px)!important}
+[data-theme="dark"] .hero-blob{background:radial-gradient(circle,rgba(124,106,247,.14) 0%,transparent 70%)!important}
+[data-theme="dark"] .mcard.dark{background:#1a1a2e!important}
+[data-theme="dark"] .ff input,[data-theme="dark"] .ff textarea{background:rgba(255,255,255,.04)!important}
+[data-theme="dark"] footer{background:var(--white)}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:var(--muted)}
+[data-theme="dark"] .admin-nav-btn .adm-tooltip{background:var(--white);border-color:var(--border2)}
+[data-theme="dark"] .jnode{background:var(--white)}
+[data-theme="dark"] .calc-wrap{background:var(--bg)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+::selection{background:var(--accent-light2);color:var(--accent)}
+
+/* THEME TOGGLE */
+.theme-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--border2);font-size:17px;cursor:pointer;background:var(--white);color:var(--muted2);box-shadow:var(--shadow);transition:all .2s;flex-shrink:0}
+.theme-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12);color:var(--accent);border-color:rgba(91,74,247,.3)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;transition:all .35s ease}
+nav.stuck{padding:14px 56px;background:rgba(245,244,240,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-socials{display:flex;gap:8px;align-items:center}
+.nav-socials a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--border2);font-size:17px;text-decoration:none;transition:all .2s;background:var(--white);color:var(--muted2);box-shadow:var(--shadow)}
+.nav-socials a:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.nav-socials a.tg:hover{color:#2aabee;border-color:rgba(42,171,238,.3)}
+.nav-socials a.gh:hover{color:#1a1a22}
+.nav-socials a.li:hover{color:#0077b5;border-color:rgba(0,119,181,.3)}
+.admin-nav-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--border2);font-size:17px;cursor:pointer;transition:all .2s;background:var(--white);color:var(--muted2);box-shadow:var(--shadow);position:relative}
+.admin-nav-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12);color:var(--accent);border-color:rgba(91,74,247,.3)}
+.admin-nav-btn .adm-tooltip{position:absolute;top:calc(100% + 10px);right:0;background:var(--white);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.1);font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:999;line-height:1.9}
+.admin-nav-btn .adm-tooltip b{color:var(--accent);font-weight:500}
+.admin-nav-btn:hover .adm-tooltip{opacity:1}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:140px 56px 100px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.12) 1px,transparent 1px);background-size:32px 32px;opacity:.4;pointer-events:none}
+.hero-blob{position:absolute;top:-100px;right:200px;width:600px;height:600px;background:radial-gradient(circle,rgba(91,74,247,.12) 0%,rgba(124,106,247,.06) 40%,transparent 70%);pointer-events:none;border-radius:50%}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);border:1px solid var(--border2);background:var(--white);padding:7px 16px;border-radius:100px;margin-bottom:28px;box-shadow:var(--shadow);opacity:0;animation:fadeUp .5s .1s forwards}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:.93;letter-spacing:-.04em;margin-bottom:20px;opacity:0;animation:fadeUp .6s .2s forwards}
+.hero-name .acc{color:var(--accent)}
+.hero-role{font-family:'DM Mono',monospace;font-size:13px;color:var(--muted2);margin-bottom:22px;opacity:0;animation:fadeUp .6s .32s forwards}
+.hero-role b{color:var(--text);font-weight:600}
+.hero-bio{font-size:15px;color:var(--muted2);line-height:1.85;max-width:520px;margin-bottom:40px;opacity:0;animation:fadeUp .6s .42s forwards}
+.hero-bio b{color:var(--text);font-weight:600}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .52s forwards}
+.btn-main{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:13px 26px;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(91,74,247,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,74,247,.4)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted2);text-decoration:none;background:var(--white);border:1px solid var(--border2);border-radius:10px;padding:13px 22px;transition:all .2s;box-shadow:var(--shadow)}
+.btn-sec:hover{color:var(--text);transform:translateY(-2px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ADMIN SIDE TAB */
+.admin-side{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:150;display:flex;flex-direction:column;align-items:flex-end}
+.admin-tab{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;background:var(--white);color:var(--muted2);border:1px solid var(--border2);border-right:none;border-radius:10px 0 0 0;padding:11px 18px;cursor:pointer;transition:all .2s;box-shadow:-2px 0 12px rgba(0,0,0,.07);white-space:nowrap}
+.admin-tab:hover{color:var(--accent)}
+.admin-tab i{font-size:14px}
+.admin-cred{background:var(--white);border:1px solid var(--border2);border-right:none;border-top:none;border-radius:0 0 0 10px;padding:10px 16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;text-align:right;box-shadow:-2px 2px 12px rgba(0,0,0,.06)}
+.admin-cred b{color:var(--accent);font-weight:500}
+
+/* SECTIONS */
+.sw{padding:96px 56px;max-width:980px;margin:0 auto}
+.sw.no-top{padding-top:0}
+.sec-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:48px;display:flex;align-items:center;gap:14px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+/* MANIFESTO */
+.manifesto-wrap{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mcard{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+.mcard:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.mcard.wide{grid-column:span 2;display:flex;align-items:center;gap:36px;padding:32px 36px}
+.mcard.dark{background:var(--text);border-color:transparent}
+.mcard.dark .mc-label,.mcard.dark .mc-desc{color:rgba(255,255,255,.55)}
+.mcard.dark .mc-title{color:#fff}
+.mcard.dark .mc-num{color:rgba(91,74,247,.6)}
+.mc-icon{font-size:28px;color:var(--accent);margin-bottom:16px;display:block}
+.mc-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.mc-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.mc-desc{font-size:13px;color:var(--muted2);line-height:1.75}
+.mc-num{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--accent-light2);letter-spacing:-.05em;line-height:1;position:absolute;bottom:16px;right:22px;pointer-events:none}
+.mcard.wide .mc-left{flex:1}
+.mcard.wide .mc-right{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.m-stat{background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:14px 20px;text-align:center;min-width:100px}
+.m-stat .n{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--accent);letter-spacing:-.04em;display:block;line-height:1}
+.m-stat .d{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;display:block}
+.cv-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);text-decoration:none;padding:10px 20px;border:1px solid var(--border2);border-radius:8px;background:var(--white);box-shadow:var(--shadow);transition:all .2s}
+.cv-link:hover{color:var(--accent);border-color:rgba(91,74,247,.3);transform:translateY(-1px)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.sg{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.sg:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.sg-t{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;font-weight:500}
+.si{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted2);padding:6px 0;transition:color .2s;cursor:default}
+.si:hover{color:var(--accent)}
+.si i{font-size:15px;color:var(--border2);transition:color .2s;width:18px;text-align:center}
+.si:hover i{color:var(--accent)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.proj-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;cursor:pointer;transition:all .25s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:rgba(91,74,247,.2)}
+.proj-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.proj-icon{font-size:22px;color:var(--accent);background:var(--accent-light);width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.proj-arr{font-size:18px;color:var(--muted);transition:all .2s}
+.proj-card:hover .proj-arr{transform:translate(3px,-3px);color:var(--accent)}
+.proj-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-.01em}
+.proj-desc{font-size:13px;color:var(--muted2);line-height:1.7;margin-bottom:14px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);background:var(--accent-light);border:1px solid var(--accent-light2);padding:3px 9px;border-radius:5px;font-weight:500}
+
+/* JOURNEY TIMELINE */
+.journey-wrap{margin-top:48px;position:relative;padding-left:8px}
+.journey-line{position:absolute;left:22px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--accent) 0%,rgba(91,74,247,.15) 100%);border-radius:2px}
+.jcard{display:flex;gap:32px;padding-bottom:40px;position:relative;align-items:flex-start}
+.jcard:last-child{padding-bottom:0}
+.jnode{width:46px;height:46px;border-radius:50%;background:var(--white);border:2.5px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:2;box-shadow:0 0 0 6px rgba(91,74,247,.08),var(--shadow)}
+.jnode i{font-size:18px;color:var(--accent)}
+.jbody{flex:1;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.jbody:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.jdate{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.jdate::before{content:'';width:16px;height:1px;background:var(--border2);display:inline-block}
+.jtitle{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:-.01em}
+.jco{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:10px;font-weight:500}
+.jdesc{font-size:13px;color:var(--muted2);line-height:1.8;margin-bottom:12px}
+.jtags{display:flex;flex-wrap:wrap;gap:6px}
+.jachieve{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:11px;color:var(--green);background:rgba(22,163,74,.07);border:1px solid rgba(22,163,74,.15);border-radius:6px;padding:5px 12px;margin-bottom:10px}
+.jachieve i{font-size:12px}
+
+/* CONTACT */
+.contact-box{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:52px;box-shadow:var(--shadow2);position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(91,74,247,.07),transparent 70%);pointer-events:none}
+.ctitle{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:14px}
+.cleft p{font-size:14px;color:var(--muted2);line-height:1.85;margin-bottom:28px}
+.c-email{display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);text-decoration:none;margin-bottom:22px;transition:color .2s;font-weight:500}
+.c-email:hover{color:var(--accent)}
+.c-email i{color:var(--accent);font-size:16px}
+.c-socials{display:flex;gap:10px;flex-wrap:wrap}
+.c-socials a{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);text-decoration:none;padding:8px 16px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);transition:all .2s}
+.c-socials a:hover{color:var(--accent);border-color:rgba(91,74,247,.3);background:var(--accent-light)}
+.cform{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.ff{display:flex;flex-direction:column;gap:6px}
+.ff label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.ff input,.ff textarea{background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s;resize:none}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--muted)}
+.ff input:focus,.ff textarea:focus{border-color:rgba(91,74,247,.4);box-shadow:0 0 0 3px rgba(91,74,247,.07)}
+.ff textarea{min-height:100px;line-height:1.6}
+.btn-send{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;color:#fff;background:var(--accent);border:none;border-radius:10px;padding:13px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(91,74,247,.3)}
+.btn-send:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(91,74,247,.4)}
+
+footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;align-items:center;justify-content:space-between;background:var(--white)}
+.ft{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+.ft b{color:var(--muted2)}
+
+/* FADE */
+.fi{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.fi.v{opacity:1;transform:translateY(0)}
+.fi[data-d="1"]{transition-delay:.07s}.fi[data-d="2"]{transition-delay:.14s}.fi[data-d="3"]{transition-delay:.21s}
+
+/* ═══════════════════════════════════
+   PROJECT MODAL (fullscreen)
+════════════════════════════════════ */
+.proj-modal-overlay{
+  position:fixed;inset:0;z-index:800;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.proj-modal-overlay.open{display:flex}
+.proj-modal-box{
+  background:#fff;border-radius:20px;
+  width:100%;max-width:900px;height:90vh;
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 24px 80px rgba(0,0,0,.2);
+  animation:fadeUp .3s ease;
+}
+.proj-modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;border-bottom:1px solid #e5e5e5;
+  flex-shrink:0;background:#fafafa;
+}
+.proj-modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#1a1a22;display:flex;align-items:center;gap:10px}
+.proj-modal-title i{color:var(--accent)}
+.proj-modal-tags{display:flex;gap:6px;flex-wrap:wrap}
+.proj-modal-close{width:32px;height:32px;border-radius:8px;border:1px solid #e0e0e0;background:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:#888}
+.proj-modal-close:hover{background:#f0f0f0;color:#1a1a22}
+.proj-modal-content{flex:1;overflow-y:auto;overflow-x:hidden}
+
+/* ═══════════════════════════════════
+   1. TODO LIST
+════════════════════════════════════ */
+.todo-app{padding:32px;max-width:560px;margin:0 auto;font-family:'Inter',sans-serif}
+.todo-app h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;color:#1a1a22}
+.todo-app .sub{font-size:13px;color:#888;margin-bottom:28px}
+.todo-input-row{display:flex;gap:10px;margin-bottom:24px}
+.todo-input-row input{flex:1;padding:12px 16px;border:1.5px solid #e5e5e5;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;background:#f9f9f9;color:#1a1a22}
+.todo-input-row input:focus{border-color:var(--accent);background:#fff}
+.todo-input-row button{padding:12px 20px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Mono',monospace;font-size:13px;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.todo-input-row button:hover{opacity:.85}
+.todo-filters{display:flex;gap:8px;margin-bottom:20px}
+.tf{font-family:'DM Mono',monospace;font-size:11px;padding:6px 14px;border-radius:20px;border:1px solid #e5e5e5;background:#f5f5f5;cursor:pointer;color:#888;transition:all .2s}
+.tf.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.todo-list{display:flex;flex-direction:column;gap:8px}
+.todo-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fafafa;border:1px solid #e8e8e8;border-radius:12px;transition:all .2s;animation:fadeUp .25s ease}
+.todo-item.done{opacity:.55}
+.todo-item.done .todo-text{text-decoration:line-through;color:#aaa}
+.todo-check{width:22px;height:22px;border-radius:6px;border:1.5px solid #ddd;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;background:#fff}
+.todo-item.done .todo-check{background:var(--accent);border-color:var(--accent);color:#fff}
+.todo-text{flex:1;font-size:14px;color:#1a1a22}
+.todo-del{background:none;border:none;cursor:pointer;color:#ccc;font-size:16px;padding:4px;border-radius:6px;transition:all .2s;display:flex;align-items:center}
+.todo-del:hover{color:#ef4444;background:#fff0f0}
+.todo-empty{text-align:center;padding:40px;color:#ccc;font-family:'DM Mono',monospace;font-size:13px}
+.todo-footer{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid #eee;font-family:'DM Mono',monospace;font-size:12px;color:#999}
+.todo-clear{background:none;border:none;cursor:pointer;color:#ef4444;font-family:'DM Mono',monospace;font-size:11px;transition:opacity .2s}
+.todo-clear:hover{opacity:.7}
+
+/* ═══════════════════════════════════
+   2. NUSH RESTAURANT
+════════════════════════════════════ */
+.rest-app{font-family:'Inter',sans-serif;color:#1a1a22}
+.rest-hero{background:linear-gradient(135deg,#1a1a22 0%,#2d2045 100%);padding:48px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.rest-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px}
+.rest-logo{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;letter-spacing:-.04em;position:relative}
+.rest-logo span{color:#f5a623}
+.rest-tagline{font-size:14px;opacity:.65;margin-top:8px;position:relative;letter-spacing:.04em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.rest-nav{display:flex;justify-content:center;gap:8px;margin-top:24px;position:relative}
+.rn{font-family:'DM Mono',monospace;font-size:12px;padding:8px 20px;border-radius:20px;cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);background:transparent}
+.rn.active,.rn:hover{background:#f5a623;border-color:#f5a623;color:#1a1a22;font-weight:600}
+.rest-body{padding:32px 40px}
+.rest-section{display:none}
+.rest-section.active{display:block}
+.rest-cat-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:#1a1a22;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.rest-cat-title::after{content:'';flex:1;height:1px;background:#eee}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+.menu-card{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;transition:all .2s;cursor:default;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.menu-card:hover{border-color:rgba(245,166,35,.3);transform:translateY(-2px)}
+.menu-emoji{font-size:2.2rem;width:52px;text-align:center;flex-shrink:0}
+.menu-info{flex:1}
+.menu-name{font-weight:600;font-size:14px;color:#1a1a22;margin-bottom:4px}
+.menu-desc{font-size:12px;color:#999;line-height:1.5;margin-bottom:8px}
+.menu-bot{display:flex;align-items:center;justify-content:space-between}
+.menu-price{font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:#f5a623}
+.btn-order{font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;background:#1a1a22;color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all .2s}
+.btn-order:hover{background:var(--accent)}
+.rest-about{text-align:center;padding:20px 40px}
+.rest-about h3{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:16px;letter-spacing:-.02em}
+.rest-about p{font-size:14px;color:#777;line-height:1.8;max-width:480px;margin:0 auto 20px}
+.rest-info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.ric{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:20px;text-align:center}
+.ric i{font-size:24px;color:#f5a623;margin-bottom:8px}
+.ric p{font-size:13px;color:#555;line-height:1.5}
+.ric b{display:block;font-size:14px;color:#1a1a22;margin-bottom:4px}
+.cart-indicator{position:sticky;bottom:0;background:#1a1a22;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;font-family:'DM Mono',monospace;font-size:13px}
+.cart-indicator.hidden{display:none}
+
+/* ═══════════════════════════════════
+   3. CALCULATOR
+════════════════════════════════════ */
+.calc-wrap{display:flex;align-items:center;justify-content:center;min-height:100%;padding:40px 20px;background:#f5f4f0}
+.calc{width:320px;background:#1a1a22;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.calc-display{padding:28px 24px 20px;background:#1a1a22;text-align:right}
+.calc-expr{font-family:'DM Mono',monospace;font-size:12px;color:#666;min-height:18px;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-screen{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:700;color:#fff;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#0f0f18}
+.cb{padding:0;height:70px;font-family:'DM Mono',monospace;font-size:18px;border:none;cursor:pointer;transition:filter .15s;display:flex;align-items:center;justify-content:center;font-weight:500}
+.cb:hover{filter:brightness(1.15)}
+.cb:active{filter:brightness(.9)}
+.cb.num{background:#2a2a35;color:#fff}
+.cb.op{background:#3a2fa0;color:#fff}
+.cb.eq{background:var(--accent);color:#fff}
+.cb.fn{background:#1e1e2a;color:#aaa}
+.cb.zero{grid-column:span 2;justify-content:flex-start;padding-left:26px}
+.cb.orange{background:#f5a623;color:#fff}
+
+/* ═══════════════════════════════════
+   4. RPS GAME
+════════════════════════════════════ */
+.rps-wrap{font-family:'Inter',sans-serif;padding:32px;max-width:560px;margin:0 auto;text-align:center}
+.rps-wrap h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.rps-sub{font-size:13px;color:#888;margin-bottom:28px}
+.rps-score{display:flex;gap:16px;justify-content:center;margin-bottom:32px}
+.rps-sc{background:#fafafa;border:1px solid #e8e8e8;border-radius:14px;padding:16px 32px;min-width:100px}
+.rps-sc-label{font-family:'DM Mono',monospace;font-size:10px;color:#aaa;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.rps-sc-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#1a1a22;line-height:1}
+.rps-sc.win .rps-sc-num{color:var(--green)}
+.rps-sc.lose .rps-sc-num{color:#ef4444}
+.rps-choices{display:flex;gap:16px;justify-content:center;margin-bottom:32px}
+.rps-btn{
+  width:90px;height:90px;border-radius:50%;border:2.5px solid #e5e5e5;
+  background:#fff;font-size:2.4rem;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.06);
+  display:flex;align-items:center;justify-content:center;
+}
+.rps-btn:hover{transform:scale(1.1);border-color:var(--accent);box-shadow:0 8px 24px rgba(91,74,247,.2)}
+.rps-arena{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-bottom:24px;padding:24px;background:#fafafa;border-radius:16px;border:1px solid #eee}
+.rps-side{text-align:center}
+.rps-side-label{font-family:'DM Mono',monospace;font-size:10px;color:#aaa;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.rps-pick{font-size:3.5rem;line-height:1;min-height:56px;display:flex;align-items:center;justify-content:center}
+.rps-vs{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#ddd;letter-spacing:.04em}
+.rps-result{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:-.01em;min-height:30px;margin-bottom:16px}
+.rps-result.win{color:var(--green)}.rps-result.lose{color:#ef4444}.rps-result.draw{color:#f5a623}
+.btn-rps-reset{font-family:'DM Mono',monospace;font-size:12px;padding:9px 20px;border:1px solid #e5e5e5;background:#fff;border-radius:8px;cursor:pointer;color:#888;transition:all .2s}
+.btn-rps-reset:hover{color:var(--text);border-color:#ccc}
+
+/* ═══════════════════════════════════
+   5. SENSORIKA
+════════════════════════════════════ */
+.sns-app{font-family:'Inter',sans-serif;color:#1a1a22}
+.sns-hero{background:linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%);min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 40px;position:relative;overflow:hidden}
+.sns-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,255,255,.04) 0%,transparent 70%)}
+.sns-nav{position:absolute;top:20px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between}
+.sns-nav .logo{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.sns-nav .logo span{color:#7df3d0}
+.sns-nav-links{display:flex;gap:20px}
+.sns-nav-links a{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s;cursor:pointer}
+.sns-nav-links a:hover{color:#fff}
+.sns-h1{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:14px;position:relative}
+.sns-h1 em{color:#7df3d0;font-style:normal}
+.sns-hp{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;max-width:400px;position:relative;margin-bottom:24px}
+.sns-hero-btns{display:flex;gap:12px;position:relative}
+.sns-btn-p{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;background:#7df3d0;color:#0f2027;border:none;border-radius:8px;padding:12px 24px;cursor:pointer;font-weight:600;transition:all .2s}
+.sns-btn-p:hover{transform:translateY(-2px)}
+.sns-btn-s{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:12px 20px;cursor:pointer;transition:all .2s}
+.sns-btn-s:hover{background:rgba(255,255,255,.1);color:#fff}
+.sns-body{padding:32px 40px}
+.sns-section-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin-bottom:20px;color:#1a1a22;display:flex;align-items:center;gap:10px}
+.sns-section-title::after{content:'';flex:1;height:1px;background:#eee}
+.sns-services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+.sns-scard{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:22px;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center}
+.sns-scard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:rgba(125,243,208,.4)}
+.sns-scard-icon{font-size:1.8rem;margin-bottom:12px;display:block}
+.sns-scard h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#1a1a22;margin-bottom:8px;letter-spacing:-.01em}
+.sns-scard p{font-size:12px;color:#888;line-height:1.6}
+.sns-price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+.sns-pc{background:#fff;border:2px solid #f0f0f0;border-radius:16px;padding:24px;text-align:center;transition:all .2s}
+.sns-pc.popular{border-color:#7df3d0;background:linear-gradient(135deg,rgba(125,243,208,.05),transparent)}
+.sns-pc-badge{font-family:'DM Mono',monospace;font-size:10px;background:#7df3d0;color:#0f2027;padding:3px 10px;border-radius:20px;font-weight:600;display:inline-block;margin-bottom:10px}
+.sns-pc h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;color:#1a1a22}
+.sns-pc .price{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#1a1a22;margin-bottom:16px;letter-spacing:-.04em}
+.sns-pc .price span{font-size:14px;color:#999;font-weight:400;font-family:'Inter',sans-serif}
+.sns-pc ul{list-style:none;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.sns-pc ul li{font-size:12px;color:#666;display:flex;align-items:center;gap:8px}
+.sns-pc ul li::before{content:'✓';color:#7df3d0;font-weight:700;flex-shrink:0}
+.btn-sns{font-family:'DM Mono',monospace;font-size:12px;width:100%;padding:11px;border-radius:8px;border:1.5px solid #e5e5e5;background:#fff;cursor:pointer;transition:all .2s;color:#666}
+.btn-sns:hover{border-color:#7df3d0;color:#0f2027}
+.sns-pc.popular .btn-sns{background:#7df3d0;border-color:#7df3d0;color:#0f2027;font-weight:600}
+.sns-testimonials{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.sns-tc{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:18px}
+.sns-tc p{font-size:13px;color:#555;line-height:1.7;margin-bottom:10px;font-style:italic}
+.sns-tc-name{font-family:'DM Mono',monospace;font-size:11px;color:#aaa;font-weight:500}
+
+/* ═══════════════════════════════════
+   6. CONTACT LIST
+════════════════════════════════════ */
+.cl-app{padding:32px;max-width:600px;margin:0 auto;font-family:'Inter',sans-serif}
+.cl-app h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;color:#1a1a22}
+.cl-sub{font-size:13px;color:#888;margin-bottom:24px}
+.cl-search-row{display:flex;gap:10px;margin-bottom:24px}
+.cl-search{flex:1;padding:11px 16px;border:1.5px solid #e5e5e5;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;outline:none;background:#f9f9f9;color:#1a1a22;transition:border-color .2s}
+.cl-search:focus{border-color:var(--accent);background:#fff}
+.btn-cl-add{display:flex;align-items:center;gap:7px;padding:11px 18px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Mono',monospace;font-size:12px;cursor:pointer;transition:opacity .2s;white-space:nowrap}
+.btn-cl-add:hover{opacity:.85}
+.cl-form{background:#f9f9f9;border:1px solid #e8e8e8;border-radius:14px;padding:20px;margin-bottom:20px;display:none;flex-direction:column;gap:12px;animation:fadeUp .2s ease}
+.cl-form.show{display:flex}
+.cl-form-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.cl-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-form .ff input{font-size:13px;padding:10px 13px;background:#fff}
+.cl-form-btns{display:flex;gap:10px}
+.btn-cl-save{font-family:'DM Mono',monospace;font-size:12px;color:#fff;background:var(--accent);border:none;border-radius:8px;padding:9px 20px;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;gap:6px}
+.btn-cl-save:hover{opacity:.85}
+.btn-cl-cancel{font-family:'DM Mono',monospace;font-size:12px;color:#888;background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:9px 20px;cursor:pointer;transition:all .2s}
+.btn-cl-cancel:hover{color:#1a1a22}
+.cl-list{display:flex;flex-direction:column;gap:10px}
+.cl-item{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:all .2s;animation:fadeUp .2s ease}
+.cl-item:hover{border-color:#ddd;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.cl-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--accent);flex-shrink:0}
+.cl-info{flex:1;min-width:0}
+.cl-name{font-weight:600;font-size:14px;color:#1a1a22;margin-bottom:3px}
+.cl-detail{font-size:12px;color:#aaa;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cl-detail span{display:flex;align-items:center;gap:4px}
+.cl-detail i{font-size:11px;color:#ccc}
+.cl-actions{display:flex;gap:6px;flex-shrink:0}
+.btn-cl-edit{width:32px;height:32px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#aaa;transition:all .2s}
+.btn-cl-edit:hover{color:var(--accent);border-color:rgba(91,74,247,.3)}
+.btn-cl-del{width:32px;height:32px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:#aaa;transition:all .2s}
+.btn-cl-del:hover{color:#ef4444;border-color:rgba(239,68,68,.3)}
+.cl-empty{text-align:center;padding:48px 20px;color:#ccc;font-family:'DM Mono',monospace;font-size:13px}
+.cl-empty i{font-size:2.5rem;margin-bottom:12px;display:block}
+.cl-count{font-family:'DM Mono',monospace;font-size:11px;color:#aaa;margin-bottom:14px}
+
+/* ADMIN */
+#admin-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}
+#admin-overlay.open{display:flex}
+.login-box{background:var(--white);border:1px solid var(--border2);border-radius:20px;padding:44px;width:380px;box-shadow:var(--shadow2);animation:fadeUp .3s ease}
+.login-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.login-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:28px}
+.lf{display:flex;flex-direction:column;gap:14px}
+.lf .ff input{font-size:14px;padding:12px 14px}
+.login-err{font-family:'DM Mono',monospace;font-size:12px;color:var(--red);display:flex;align-items:center;gap:6px;opacity:0;height:0;overflow:hidden;transition:all .2s}
+.login-err.show{opacity:1;height:auto}
+.btn-login{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;color:#fff;background:var(--accent);border:none;border-radius:10px;padding:13px;cursor:pointer;transition:all .2s;width:100%;box-shadow:0 4px 16px rgba(91,74,247,.3)}
+.btn-login:hover{transform:translateY(-1px)}
+.login-close{width:100%;text-align:center;margin-top:10px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);cursor:pointer;background:none;border:none;transition:color .2s}
+.login-close:hover{color:var(--text)}
+#admin-panel{background:var(--white);border:1px solid var(--border2);border-radius:20px;width:680px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;animation:fadeUp .3s ease;box-shadow:var(--shadow2)}
+.ap-header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--bg)}
+.ap-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ap-title i{color:var(--accent)}
+.ap-header-right{display:flex;align-items:center;gap:10px}
+.btn-add-proj{display:flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:all .2s;box-shadow:0 2px 10px rgba(91,74,247,.3)}
+.btn-add-proj:hover{opacity:.88}
+.ap-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border2);background:none;color:var(--muted2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.ap-close:hover{color:var(--text);background:var(--bg)}
+.ap-body{padding:20px 28px;overflow-y:auto;flex:1}
+.ap-proj-list{display:flex;flex-direction:column;gap:10px}
+.ap-proj-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 18px;gap:12px;transition:border-color .2s}
+.ap-proj-item:hover{border-color:var(--border2)}
+.ap-proj-info{flex:1;min-width:0}
+.ap-proj-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ap-proj-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-edit{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);border:1px solid var(--border2);background:var(--white);border-radius:7px;padding:6px 13px;cursor:pointer;transition:all .2s}
+.btn-edit:hover{color:var(--accent);border-color:rgba(91,74,247,.3);background:var(--accent-light)}
+.btn-del{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);border:1px solid var(--border2);background:var(--white);border-radius:7px;padding:6px 13px;cursor:pointer;transition:all .2s}
+.btn-del:hover{color:var(--red);border-color:rgba(220,38,38,.3);background:#fff5f5}
+.ap-form{background:var(--bg);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-bottom:16px;display:none;flex-direction:column;gap:14px}
+.ap-form.show{display:flex}
+.ap-form-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.ap-form .ff input,.ap-form .ff textarea{font-size:13px;padding:10px 13px;background:var(--white)}
+.ap-form .ff textarea{min-height:80px;line-height:1.5;resize:none}
+.ap-form-btns{display:flex;gap:10px}
+.btn-save{font-family:'DM Mono',monospace;font-size:12px;color:#fff;background:var(--accent);border:none;border-radius:8px;padding:9px 20px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:opacity .2s}
+.btn-save:hover{opacity:.85}
+.btn-cancel{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);background:var(--white);border:1px solid var(--border2);border-radius:8px;padding:9px 20px;cursor:pointer;transition:all .2s}
+.btn-cancel:hover{color:var(--text)}
+
+@media(max-width:900px){
+  nav,nav.stuck{padding:14px 20px}
+  .nav-links{display:none}
+  #hero{padding:120px 20px 80px}
+  .sw{padding:72px 20px}
+  .about-grid{grid-template-columns:1fr}
+  .stats{flex-direction:row;flex-wrap:wrap}
+  .stat{flex:1;min-width:100px}
+  .manifesto-wrap{grid-template-columns:1fr}
+  .mcard.wide{flex-direction:column;gap:20px}
+  .mcard.wide .mc-right{flex-direction:row;flex-wrap:wrap}
+  .m-stat{flex:1;min-width:80px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .ei{grid-template-columns:1fr}
+  .contact-box{grid-template-columns:1fr;padding:28px;gap:36px}
+  footer{padding:22px 20px;flex-direction:column;gap:6px;text-align:center}
+  #admin-panel{width:92vw}
+  .admin-side{top:auto;bottom:60px}
+  .menu-grid{grid-template-columns:1fr}
+  .sns-services{grid-template-columns:1fr 1fr}
+  .sns-price-cards{grid-template-columns:1fr}
+  .rest-info-cards{grid-template-columns:1fr 1fr}
+  .sns-testimonials{grid-template-columns:1fr}
+}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr}.cl-form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">ir<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">men kim</a></li>
+    <li><a href="#skills">ko'nikmalar</a></li>
+    <li><a href="#projects">loyihalar</a></li>
+    <li><a href="#experience">yo'lim</a></li>
+    <li><a href="#contact">aloqa</a></li>
+  </ul>
+  <div class="nav-socials">
+    <button class="admin-nav-btn" onclick="openAdminOverlay()">
+      <i class="bi bi-shield-lock"></i>
+      <div class="adm-tooltip">login: <b>admin</b><br>parol: <b>isroil2025</b></div>
+    </button>
+    <a class="tg" href="https://t.me/rixsitillo1212" target="_blank" title="Telegram"><i class="bi bi-telegram"></i></a>
+    <a class="gh" href="https://github.com/isroilravsanov9-hub" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+    <a class="li" href="https://www.linkedin.com/in/%D0%B8%D1%81%D1%80%D0%BE%D0%B8%D0%BB-%D1%80%D0%B0%D0%B2%D1%88%D0%B0%D0%BD%D0%BE%D0%B2-26b586405/" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Dark / Light mode">
+      <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+
+    <h1 class="hero-name">Isroil<br><span class="acc">Ravsanov</span></h1>
+    <div class="hero-role"><b>Frontend</b> developer</div>
+    <p class="hero-bio">Chiroyli va <b>tez ishlaydigan</b> interfeyslar yaratishga ixtisoslashganman. 6 oy davomida HTML, CSS, JavaScript va React chuqur o'rgandim.</p>
+    <div class="hero-btns">
+      <a href="mailto:isroil@email.com" class="btn-main"><i class="bi bi-envelope"></i> Aloqa</a>
+      <a href="#projects" class="btn-sec">Loyihalar <i class="bi bi-arrow-down"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="sw" id="about">
+  <div class="sec-label fi">men kim</div>
+  <div class="manifesto-wrap">
+
+    <!-- Wide intro card -->
+    <div class="mcard wide fi">
+      <div class="mc-left">
+        <div class="mc-label">Asosiy g'oya</div>
+        <div class="mc-title">Kod — bu mening tilim.<br>Dizayn — mening ovozim.</div>
+        <div class="mc-desc" style="margin-top:12px">qiyuinchililklar va mashaqat</div>
+        <a href="#" class="cv-link"><i class="bi bi-download"></i> CV yuklab olish</a>
+      </div>
+      <div class="mc-right">
+        <div class="m-stat"><span class="n">milionlab</span><span class="d">errorlar</span></div>
+        <div class="m-stat"><span class="n">errorlar</span><span class="d">dars</span></div>
+        <div class="m-stat"><span class="n">50+ </span><span class="d">loyihalar</span></div>
+      </div>
+    </div>
+
+    <!-- Card 1 -->
+    <div class="mcard fi" data-d="1">
+      <i class="bi bi-palette2 mc-icon"></i>
+      <div class="mc-label">Yondashuv</div>
+      <div class="mc-title">Avval go'zallik,<br>keyin funksiya emas —</div>
+      <div class="mc-desc">Ikkalasi bir vaqtda. Interfeyslar nafaqat ishlashi, balki his etilishi ham kerak.</div>
+      <span class="mc-num">01</span>
+    </div>
+
+    <!-- Card 2 dark -->
+    <div class="mcard dark fi" data-d="2">
+      <i class="bi bi-lightning-charge mc-icon"></i>
+      <div class="mc-label">Ritm</div>
+      <div class="mc-title">Discipline<br>AND<br></div>
+      <div class="mc-desc">Qat'iy jadval — bu intizom emas, bu ishq. Har sessiya yangi narsani ochadi.</div>
+      <span class="mc-num">02</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sw no-top" id="skills">
+  <div class="sec-label fi">ko'nikmalar</div>
+  <div class="skills-grid">
+    <div class="sg fi"><div class="sg-t">Frontend</div>
+      <div class="si"><i class="bi bi-filetype-html"></i>HTML5 / CSS3</div>
+      <div class="si"><i class="bi bi-filetype-js"></i>JavaScript ES6+</div>
+      <div class="si"><i class="bi bi-braces"></i>React.js</div>
+      <div class="si"><i class="bi bi-wind"></i>Tailwind CSS</div>
+      <div class="si"><i class="bi bi-filetype-scss"></i>SCSS / Sass</div>
+      <div class="si"><i class="bi bi-phone"></i>Responsive</div>
+    </div>
+    <div class="sg fi" data-d="1"><div class="sg-t">Toollar</div>
+      <div class="si"><i class="bi bi-git"></i>Git / GitHub</div>
+      <div class="si"><i class="bi bi-code-square"></i>VS Code</div>
+      <div class="si"><i class="bi bi-pen"></i>Figma</div>
+      <div class="si"><i class="bi bi-lightning"></i>npm / Vite</div>
+      <div class="si"><i class="bi bi-bug"></i>DevTools</div>
+      <div class="si"><i class="bi bi-plug"></i>REST API</div>
+    </div>
+    <div class="sg fi" data-d="2"><div class="sg-t">O'rganmoqda</div>
+      <div class="si"><i class="bi bi-triangle"></i>Next.js</div>
+      <div class="si"><i class="bi bi-filetype-tsx"></i>TypeScript</div>
+      <div class="si"><i class="bi bi-layers"></i>Redux</div>
+      <div class="si"><i class="bi bi-server"></i>Node.js</div>
+      <div class="si"><i class="bi bi-stars"></i>Framer Motion</div>
+      <div class="si"><i class="bi bi-check2-circle"></i>Testing</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sw no-top" id="projects">
+  <div class="sec-label fi">loyihalar</div>
+  <div class="proj-grid">
+    <div class="proj-card fi" onclick="window.open('https://isroilravsanov9-hub.github.io/todo2/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-check2-square"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Todo List</div>
+      <div class="proj-desc">Vazifalar qo'shish, bajarish va o'chirish mumkin bo'lgan to-do ilova.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="proj-card fi" data-d="1" onclick="window.open('https://isroilravsanov9-hub.github.io/nush/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-cup-hot"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Nush Restoran</div>
+      <div class="proj-desc">Restoran uchun zamonaviy veb-sayt. Menyu, haqida va bog'lanish bo'limlari.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="proj-card fi" data-d="2" onclick="window.open('https://isroilravsanov9-hub.github.io/calkulyator/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-calculator"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Kalkulyator</div>
+      <div class="proj-desc">To'liq ishlaydigan kalkulyator. Barcha asosiy amallar va klaviatura qo'llab-quvvatlash.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="proj-card fi" onclick="window.open('https://isroilravsanov9-hub.github.io/rps/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-joystick"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Tosh-Qaychi-Qog'oz</div>
+      <div class="proj-desc">Kompyuterga qarshi RPS o'yini. Score hisoblagichi va jonli animatsiya.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="proj-card fi" data-d="1" onclick="window.open('https://isroilravsanov9-hub.github.io/sensorika/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-flower1"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Sensorika</div>
+      <div class="proj-desc">Sensorika wellnes studio uchun zamonaviy landing page. Xizmatlar va narxlar.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="proj-card fi" data-d="2" onclick="window.open('https://isroilravsanov9-hub.github.io/contact/','_blank')" style="cursor:pointer">
+      <div class="proj-card-top"><div class="proj-icon"><i class="bi bi-person-lines-fill"></i></div><i class="bi bi-arrow-up-right proj-arr"></i></div>
+      <div class="proj-name">Contact List</div>
+      <div class="proj-desc">Kontaktlar boshqaruvi ilovasi. Qo'shish, tahrirlash, o'chirish va qidirish.</div>
+      <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<div class="sw no-top" id="experience">
+  <div class="sec-label fi">yo'lim</div>
+  <div class="journey-wrap fi">
+    <div class="journey-line"></div>
+
+    <!-- Step 1 -->
+    <div class="jcard">
+      <div class="jnode"><i class="bi bi-rocket-takeoff"></i></div>
+      <div class="jbody">
+        <div class="jdate">Oktyabr 2024</div>
+        <div class="jtitle">Birinchi kod satri</div>
+        <div class="jco">O'z-o'zini o'qitish boshlandi</div>
+        <div class="jdesc">HTML nima ekanini bilmay turib, brauzerda "Hello World" paydo bo'lganda his etgan quvonch — bu yo'lni tanlashimga sabab bo'ldi. toxtamasdan oqib natijaga erishdim.</div>
+        <div class="jtags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="jcard">
+      <div class="jnode"><i class="bi bi-code-slash"></i></div>
+      <div class="jbody">
+        <div class="jdate">Yanvar 2025</div>
+        <div class="jtitle">JavaScript dunyosi</div>
+        <div class="jco">dasturlash tillariga ishqibozi</div>
+        <div class="jachieve"><i class="bi bi-stars"></i> 50+  loyiha yaratildi</div>
+        <div class="jdesc">DOM manipulyatsiya, async/await, API chaqiruvlar — har bir tushuncha yangi eshik ochdi. Todo, Kalkulyator, RPS o'yini — hammasi shu davrda tug'ildi.</div>
+        <div class="jtags"><span class="tag">JavaScript ES6+</span><span class="tag">DOM</span><span class="tag">REST API</span></div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="jcard">
+      <div class="jnode"><i class="bi bi-braces-asterisk"></i></div>
+      <div class="jbody">
+        <div class="jdate"> Generator</div>
+        <div class="jtitle">Senior Frontend Developer</div>
+        <div class="jco">Frilanser · React + Figma</div>
+        <div class="jachieve"><i class="bi bi-check-circle"></i> Haqiqiy mijozlar, real loyihalar</div>
+        <div class="jdesc">Kichik bizneslar uchun landing page va veb-saytlar tayyorlamoqdaman. Dizaynerlik ko'zi va kod aniqligi birlashgan joyda ishlayman.</div>
+        <div class="jtags"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Figma</span><span class="tag">Git</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sw no-top" id="contact">
+  <div class="contact-box fi">
+    <div class="cleft">
+      <div class="sec-label" style="margin-bottom:16px">aloqa</div>
+      <div class="ctitle">Birgalikda<br>yarataylik.</div>
+      <p>Loyiha, hamkorlik yoki oddiy salom uchun yozing!</p>
+      <a href="mailto:isroil@email.com" class="c-email"><i class="bi bi-envelope-fill"></i> isroil@email.com</a>
+      <div class="c-socials">
+        <a href="https://t.me/rixsitillo1212" target="_blank"><i class="bi bi-telegram"></i>Telegram</a>
+        <a href="https://github.com/isroilravsanov9-hub" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        <a href="https://www.linkedin.com/in/%D0%B8%D1%81%D1%80%D0%BE%D0%B8%D0%BB-%D1%80%D0%B0%D0%B2%D1%88%D0%B0%D0%BD%D0%BE%D0%B2-26b586405/" target="_blank"><i class="bi bi-linkedin"></i>LinkedIn</a>
+      </div>
+    </div>
+    <form class="cform" onsubmit="handleForm(event)">
+      <div class="ff"><label>To'liq ism</label><input type="text" placeholder="Ismingiz" required></div>
+      <div class="ff"><label>Email</label><input type="email" placeholder="email@gmail.com" required></div>
+      <div class="ff"><label>Xabar</label><textarea placeholder="Salom!..." required></textarea></div>
+      <button type="submit" class="btn-send" id="sbtn"><i class="bi bi-send"></i> Yuborish</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">© 2025 — <b>Isroil Ravsanov</b></div>
+  <div class="ft" style="opacity:.5;font-size:10px">HTML · CSS · JavaScript</div>
+</footer>
+
+<!-- ═══ PROJECT MODAL ═══ -->
+<div class="proj-modal-overlay" id="app-overlay">
+  <div class="proj-modal-box">
+    <div class="proj-modal-header">
+      <div class="proj-modal-title" id="app-modal-title"></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="proj-modal-tags" id="app-modal-tags"></div>
+        <button class="proj-modal-close" onclick="closeApp()"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="proj-modal-content" id="app-modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN OVERLAY ═══ -->
+<div id="admin-overlay">
+  <div class="login-box" id="login-box">
+    <div class="login-title">Admin <span style="color:var(--accent)">Panel</span></div>
+    <div class="login-sub">// faqat admin uchun</div>
+    <div class="lf">
+      <div class="ff"><label>Login</label><input type="text" id="adm-user" placeholder="login" autocomplete="off"></div>
+      <div class="ff"><label>Parol</label><input type="password" id="adm-pass" placeholder="parol"></div>
+      <div class="login-err" id="login-err"><i class="bi bi-x-circle-fill"></i> Noto'g'ri</div>
+      <button class="btn-login" onclick="doLogin()"><i class="bi bi-box-arrow-in-right"></i> Kirish</button>
+      <button class="login-close" onclick="closeAdmin()">Bekor qilish</button>
+    </div>
+  </div>
+  <div id="admin-panel" style="display:none">
+    <div class="ap-header">
+      <div class="ap-title"><i class="bi bi-shield-fill-check"></i>Loyihalar</div>
+      <div class="ap-header-right">
+        <button class="btn-add-proj" onclick="showAddForm()"><i class="bi bi-plus-lg"></i> Qo'shish</button>
+        <button class="ap-close" onclick="closeAdmin()"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="ap-body">
+      <div class="ap-form" id="ap-form">
+        <div class="ap-form-title" id="ap-form-title">Yangi loyiha</div>
+        <div class="ff"><label>Nomi</label><input type="text" id="f-pname" placeholder="Loyiha nomi"></div>
+        <div class="ff"><label>Tavsif</label><textarea id="f-pdesc" placeholder="Tavsif..."></textarea></div>
+        <div class="ff"><label>Texnologiyalar</label><input type="text" id="f-ptags" placeholder="React, CSS, JS"></div>
+        <div class="ff"><label>Havola</label><input type="url" id="f-plink" placeholder="https://..."></div>
+        <div class="ff"><label>Sana</label><input type="text" id="f-pdate" placeholder="Aprel 2025"></div>
+        <div class="ap-form-btns">
+          <button class="btn-save" onclick="saveProject()"><i class="bi bi-check-lg"></i> Saqlash</button>
+          <button class="btn-cancel" onclick="cancelForm()">Bekor</button>
+        </div>
+      </div>
+      <div class="ap-proj-list" id="ap-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── NAV ─── */
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('stuck',scrollY>50));
+
+/* ─── FADE IN ─── */
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+/* ─── CONTACT FORM ─── */
+function handleForm(e){
+  e.preventDefault();const b=document.getElementById('sbtn');
+  b.innerHTML='<i class="bi bi-check-lg"></i> Yuborildi!';b.style.background='var(--green)';
+  setTimeout(()=>{b.innerHTML='<i class="bi bi-send"></i> Yuborish';b.style.background='';e.target.reset()},3000);
+}
+
+/* ─── SMOOTH ANCHORS ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
+});
+
+/* ═══════════════════════════════════
+   APP MODAL
+════════════════════════════════════ */
+const APPS={
+  todo:{title:'<i class="bi bi-check2-square"></i> Todo List',tags:['HTML','CSS','JavaScript'],render:renderTodo},
+  rest:{title:'<i class="bi bi-cup-hot"></i> Nush Restoran',tags:['HTML','CSS','JavaScript'],render:renderRest},
+  calc:{title:'<i class="bi bi-calculator"></i> Kalkulyator',tags:['HTML','CSS','JavaScript'],render:renderCalc},
+  rps:{title:'<i class="bi bi-joystick"></i> Tosh-Qaychi-Qog\'oz',tags:['HTML','CSS','JavaScript'],render:renderRPS},
+  sns:{title:'<i class="bi bi-flower1"></i> Sensorika',tags:['HTML','CSS','JavaScript'],render:renderSns},
+  cl:{title:'<i class="bi bi-person-lines-fill"></i> Contact List',tags:['HTML','CSS','JavaScript'],render:renderCL},
+};
+
+function openApp(key){
+  const app=APPS[key];
+  document.getElementById('app-modal-title').innerHTML=app.title;
+  document.getElementById('app-modal-tags').innerHTML=app.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('app-modal-content').innerHTML='';
+  app.render(document.getElementById('app-modal-content'));
+  document.getElementById('app-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeApp(){
+  document.getElementById('app-overlay').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('app-modal-content').innerHTML='';
+}
+document.getElementById('app-overlay').addEventListener('click',function(e){if(e.target===this)closeApp()});
+
+/* ═══════════════════════════════════
+   1. TODO LIST
+════════════════════════════════════ */
+function renderTodo(container){
+  let todos=JSON.parse(localStorage.getItem('ir_todos')||'[]');
+  let filter='all';
+  function saveTodos(){localStorage.setItem('ir_todos',JSON.stringify(todos))}
+  function getTodos(){
+    if(filter==='active')return todos.filter(t=>!t.done);
+    if(filter==='done')return todos.filter(t=>t.done);
+    return todos;
+  }
+  function render(){
+    const list=getTodos();
+    const remaining=todos.filter(t=>!t.done).length;
+    container.innerHTML=`
+    <div class="todo-app">
+      <h2>Todo List</h2>
+      <p class="sub">Vazifalaringizni boshqaring</p>
+      <div class="todo-input-row">
+        <input type="text" id="ti" placeholder="Yangi vazifa qo'shing..." onkeydown="if(event.key==='Enter')window._addTodo()">
+        <button onclick="window._addTodo()"><i class="bi bi-plus-lg"></i> Qo'sh</button>
+      </div>
+      <div class="todo-filters">
+        <span class="tf ${filter==='all'?'active':''}" onclick="window._setFilter('all')">Hammasi (${todos.length})</span>
+        <span class="tf ${filter==='active'?'active':''}" onclick="window._setFilter('active')">Faol (${todos.filter(t=>!t.done).length})</span>
+        <span class="tf ${filter==='done'?'active':''}" onclick="window._setFilter('done')">Bajarilgan (${todos.filter(t=>t.done).length})</span>
+      </div>
+      <div class="todo-list">
+        ${list.length?list.map(t=>`
+          <div class="todo-item ${t.done?'done':''}">
+            <div class="todo-check" onclick="window._toggleTodo(${t.id})">
+              ${t.done?'<i class="bi bi-check-lg" style="font-size:12px"></i>':''}
+            </div>
+            <span class="todo-text">${t.text}</span>
+            <button class="todo-del" onclick="window._delTodo(${t.id})"><i class="bi bi-trash3"></i></button>
+          </div>`).join(''):`<div class="todo-empty"><i class="bi bi-inbox" style="font-size:2rem;display:block;margin-bottom:10px"></i>Vazifalar yo'q</div>`}
+      </div>
+      <div class="todo-footer">
+        <span>${remaining} ta vazifa qoldi</span>
+        ${todos.some(t=>t.done)?`<button class="todo-clear" onclick="window._clearDone()"><i class="bi bi-trash3"></i> Bajarilganlarni o'chir</button>`:''}
+      </div>
+    </div>`;
+  }
+  window._addTodo=()=>{
+    const inp=document.getElementById('ti');const v=inp.value.trim();
+    if(!v)return;todos.push({id:Date.now(),text:v,done:false});saveTodos();render();
+  };
+  window._toggleTodo=(id)=>{todos=todos.map(t=>t.id===id?{...t,done:!t.done}:t);saveTodos();render()};
+  window._delTodo=(id)=>{todos=todos.filter(t=>t.id!==id);saveTodos();render()};
+  window._setFilter=(f)=>{filter=f;render()};
+  window._clearDone=()=>{todos=todos.filter(t=>!t.done);saveTodos();render()};
+  render();
+}
+
+/* ═══════════════════════════════════
+   2. NUSH RESTAURANT
+════════════════════════════════════ */
+function renderRest(container){
+  let cart=[];let activeTab='menu';
+  const MENU=[
+    {cat:'Asosiy taomlar',items:[
+      {id:1,e:'🍲',name:'Osh (Palov)',desc:'An\'anaviy o\'zbek oshi, qo\'ziqorin va sabzavot bilan',price:'45 000'},
+      {id:2,e:'🥩',name:'Kabob',desc:'Tandirda pishirilgan mol go\'shti kabob',price:'55 000'},
+      {id:3,e:'🍜',name:'Lag\'mon',desc:'Qo\'lda tayyorlangan lag\'mon. Maxsus sous bilan',price:'38 000'},
+      {id:4,e:'🫕',name:'Dimlama',desc:'Sabzavotli go\'sht, bir necha soat dimda pishirilgan',price:'42 000'},
+    ]},
+    {cat:'Salatlar',items:[
+      {id:5,e:'🥗',name:'Achichuk',desc:'Pomidor, piyoz, zanjirovil bilan yangi salat',price:'18 000'},
+      {id:6,e:'🥙',name:'Toshkent salati',desc:'Go\'sht, tuxum, pishloq aralashgan salat',price:'22 000'},
+    ]},
+    {cat:'Ichimliklar',items:[
+      {id:7,e:'🍵',name:'Ko\'k choy',desc:'Samarqand ko\'k choy. Qand bilan',price:'8 000'},
+      {id:8,e:'🧃',name:'Yangi sharbat',desc:'Mavsumiy mevalardan siqib olingan',price:'15 000'},
+    ]},
+  ];
+  function render(){
+    let cartCount=cart.reduce((s,i)=>s+i.qty,0);
+    let cartTotal=cart.reduce((s,i)=>s+parseInt(i.price.replace(' ',''))*i.qty,0);
+    container.innerHTML=`
+    <div class="rest-app">
+      <div class="rest-hero">
+        <div class="rest-nav">
+          <div class="rest-logo">Nush<span>.</span></div>
+          <div style="display:flex;gap:6px">
+            <span class="rn ${activeTab==='menu'?'active':''}" onclick="window._restTab('menu')">Menyu</span>
+            <span class="rn ${activeTab==='about'?'active':''}" onclick="window._restTab('about')">Haqida</span>
+          </div>
+        </div>
+        <div class="rest-logo" style="font-size:3rem">Nush<span>.</span></div>
+        <div class="rest-tagline">O'zbek oshxonasi — an'anaviy ta'm</div>
+      </div>
+      <div class="rest-body">
+        <div class="rest-section ${activeTab==='menu'?'active':''}">
+          ${MENU.map(cat=>`
+            <div class="rest-cat-title"><i class="bi bi-list-ul"></i>${cat.cat}</div>
+            <div class="menu-grid">
+              ${cat.items.map(item=>`
+                <div class="menu-card">
+                  <div class="menu-emoji">${item.e}</div>
+                  <div class="menu-info">
+                    <div class="menu-name">${item.name}</div>
+                    <div class="menu-desc">${item.desc}</div>
+                    <div class="menu-bot">
+                      <div class="menu-price">${item.price} so'm</div>
+                      <button class="btn-order" onclick="window._addToCart(${item.id},'${item.name}','${item.price}')">
+                        <i class="bi bi-bag-plus"></i> Buyurtma
+                      </button>
+                    </div>
+                  </div>
+                </div>`).join('')}
+            </div>`).join('')}
+        </div>
+        <div class="rest-section ${activeTab==='about'?'active':''}">
+          <div class="rest-about">
+            <div style="font-size:3rem;margin-bottom:16px">🏮</div>
+            <h3>Nush Restoraning haqida</h3>
+            <p>2018 yildan beri Toshkentning qalbida an'anaviy o'zbek taomlarini taqdim etib kelmoqdamiz. Har bir taom sof mahalliy mahsulotlar va sevgi bilan tayyorlanadi.</p>
+            <p>Bizning oshpazlar har kuni ertalab yangi ingredientlar sotib olib, kechgacha sizga maroqli taomlar hozirlaydi.</p>
+            <div class="rest-info-cards">
+              <div class="ric"><i class="bi bi-geo-alt-fill"></i><b>Manzil</b><p>Toshkent, Chilonzor ko'chasi 12</p></div>
+              <div class="ric"><i class="bi bi-clock-fill"></i><b>Ish vaqti</b><p>10:00 — 22:00, har kuni</p></div>
+              <div class="ric"><i class="bi bi-telephone-fill"></i><b>Telefon</b><p>+998 90 123 45 67</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cart-indicator ${cartCount===0?'hidden':''}">
+        <span><i class="bi bi-bag-fill"></i> ${cartCount} ta mahsulot savatda</span>
+        <span style="font-weight:600">${cartTotal.toLocaleString()} so'm</span>
+      </div>
+    </div>`;
+  }
+  window._restTab=(t)=>{activeTab=t;render()};
+  window._addToCart=(id,name,price)=>{
+    const existing=cart.find(i=>i.id===id);
+    if(existing)existing.qty++;else cart.push({id,name,price,qty:1});
+    render();
+  };
+  render();
+}
+
+/* ═══════════════════════════════════
+   3. CALCULATOR
+════════════════════════════════════ */
+function renderCalc(container){
+  let display='0',expr='',op=null,prev=null,newNum=true;
+  function update(){
+    container.querySelector('.calc-screen').textContent=display;
+    container.querySelector('.calc-expr').textContent=expr;
+  }
+  function calc(){
+    if(op===null||prev===null)return;
+    const a=parseFloat(prev),b=parseFloat(display);
+    let r;
+    if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='×')r=a*b;else if(op==='÷'){r=b!==0?a/b:'Error'}
+    expr=`${prev} ${op} ${display} =`;
+    display=r==='Error'?'Error':parseFloat(r.toFixed(10)).toString();
+    op=null;prev=null;newNum=true;update();
+  }
+  container.innerHTML=`
+  <div class="calc-wrap">
+    <div class="calc">
+      <div class="calc-display">
+        <div class="calc-expr"></div>
+        <div class="calc-screen">0</div>
+      </div>
+      <div class="calc-btns">
+        <button class="cb fn" onclick="window._c('AC')">AC</button>
+        <button class="cb fn" onclick="window._c('+/-')">+/-</button>
+        <button class="cb fn" onclick="window._c('%')">%</button>
+        <button class="cb op" onclick="window._c('÷')">÷</button>
+        <button class="cb num" onclick="window._c('7')">7</button>
+        <button class="cb num" onclick="window._c('8')">8</button>
+        <button class="cb num" onclick="window._c('9')">9</button>
+        <button class="cb op" onclick="window._c('×')">×</button>
+        <button class="cb num" onclick="window._c('4')">4</button>
+        <button class="cb num" onclick="window._c('5')">5</button>
+        <button class="cb num" onclick="window._c('6')">6</button>
+        <button class="cb op" onclick="window._c('-')">−</button>
+        <button class="cb num" onclick="window._c('1')">1</button>
+        <button class="cb num" onclick="window._c('2')">2</button>
+        <button class="cb num" onclick="window._c('3')">3</button>
+        <button class="cb op" onclick="window._c('+')">+</button>
+        <button class="cb num zero" onclick="window._c('0')">0</button>
+        <button class="cb num" onclick="window._c('.')">.</button>
+        <button class="cb eq" onclick="window._c('=')">=</button>
+      </div>
+    </div>
+  </div>`;
+  window._c=(k)=>{
+    if(k>='0'&&k<='9'){if(display==='0'||newNum){display=k;newNum=false}else{if(display.length<15)display+=k}}
+    else if(k==='.'){if(newNum){display='0.';newNum=false}else if(!display.includes('.'))display+='.'}
+    else if(k==='AC'){display='0';expr='';op=null;prev=null;newNum=true}
+    else if(k==='+/-'){display=display.startsWith('-')?display.slice(1):display==='0'?'0':'-'+display}
+    else if(k==='%'){display=(parseFloat(display)/100).toString();newNum=true}
+    else if(['+','-','×','÷'].includes(k)){
+      if(op&&!newNum)calc();
+      else{expr=`${display} ${k}`}
+      op=k;prev=display;newNum=true;expr=`${display} ${k}`;
+    }
+    else if(k==='='){if(op){expr=`${prev} ${op} ${display}`;calc()}}
+    update();
+  };
+  document.addEventListener('keydown',function calcKey(e){
+    if(!document.getElementById('app-overlay').classList.contains('open')){document.removeEventListener('keydown',calcKey);return}
+    const map={'Enter':'=','Backspace':'AC','Escape':'AC','+':'+','-':'-','*':'×','/':'÷','%':'%'};
+    if(e.key>='0'&&e.key<='9')window._c(e.key);
+    else if(e.key==='.')window._c('.');
+    else if(map[e.key])window._c(map[e.key]);
+  });
+}
+
+/* ═══════════════════════════════════
+   4. RPS GAME
+════════════════════════════════════ */
+function renderRPS(container){
+  const CHOICES=['🪨','✂️','📄'];const NAMES=['Tosh','Qaychi','Qog\'oz'];
+  let score={win:0,lose:0,draw:0};let playerPick='',cpuPick='',result='';
+  function getResult(p,c){
+    if(p===c)return'draw';
+    if((p==='🪨'&&c==='✂️')||(p==='✂️'&&c==='📄')||(p==='📄'&&c==='🪨'))return'win';
+    return'lose';
+  }
+  function render(){
+    container.innerHTML=`
+    <div class="rps-wrap">
+      <h2>Tosh · Qaychi · Qog'oz</h2>
+      <p class="rps-sub">Kompyuterga qarshi o'yna!</p>
+      <div class="rps-score">
+        <div class="rps-sc win"><div class="rps-sc-label">G'alaba</div><div class="rps-sc-num">${score.win}</div></div>
+        <div class="rps-sc"><div class="rps-sc-label">Durrang</div><div class="rps-sc-num">${score.draw}</div></div>
+        <div class="rps-sc lose"><div class="rps-sc-label">Yutqazish</div><div class="rps-sc-num">${score.lose}</div></div>
+      </div>
+      <div class="rps-arena">
+        <div class="rps-side">
+          <div class="rps-side-label">Sen</div>
+          <div class="rps-pick" id="p-pick">${playerPick||'❓'}</div>
+        </div>
+        <div class="rps-vs">VS</div>
+        <div class="rps-side">
+          <div class="rps-side-label">Kompyuter</div>
+          <div class="rps-pick" id="c-pick">${cpuPick||'❓'}</div>
+        </div>
+      </div>
+      <div class="rps-result ${result==="G'alba!"?'win':result==='Yutqazdingiz!'?'lose':result?'draw':''}">${result}</div>
+      <div class="rps-choices">
+        ${CHOICES.map((c,i)=>`<button class="rps-btn" onclick="window._rpsPlay('${c}')" title="${NAMES[i]}">${c}</button>`).join('')}
+      </div>
+      <button class="btn-rps-reset" onclick="window._rpsReset()"><i class="bi bi-arrow-clockwise"></i> Qayta boshlash</button>
+    </div>`;
+  }
+  window._rpsPlay=(pick)=>{
+    playerPick=pick;
+    cpuPick=CHOICES[Math.floor(Math.random()*3)];
+    const r=getResult(pick,cpuPick);
+    if(r==='win'){score.win++;result="G'alba!"}
+    else if(r==='lose'){score.lose++;result='Yutqazdingiz!'}
+    else{score.draw++;result='Durrang!'}
+    render();
+  };
+  window._rpsReset=()=>{score={win:0,lose:0,draw:0};playerPick='';cpuPick='';result='';render()};
+  render();
+}
+
+/* ═══════════════════════════════════
+   5. SENSORIKA
+════════════════════════════════════ */
+function renderSns(container){
+  const SERVICES=[
+    {icon:'🌿',name:'Aromaterapi',desc:'Efir moylari bilan terapevtik seanslar'},
+    {icon:'🎵',name:'Ovoz terapiyasi',desc:'Tibetcha kosalar va kristallar bilan'},
+    {icon:'💆',name:'Sensori massaj',desc:'Teri retseptorlarini uyg\'otuvchi massaj'},
+    {icon:'🕯️',name:'Meditatsiya',desc:'Boshlovchi bilan guruh meditatsiyasi'},
+    {icon:'🌊',name:'Flotatsiya',desc:'Sho\'r suvda hissizlanish seanssi'},
+    {icon:'🌈',name:'Rang terapiyasi',desc:'Turli ranglarning ta\'siri bilan ishlash'},
+  ];
+  const PRICING=[
+    {name:'Asosiy',price:'150 000',per:'seans',features:['1 ta xizmat','45 daqiqa','Individual'],popular:false},
+    {name:'Premium',price:'280 000',per:'seans',features:['3 ta xizmat','90 daqiqa','Individual','Choy va asel'],popular:true},
+    {name:'Oylik',price:'890 000',per:'oy',features:['Cheksiz kirish','Barcha xizmatlar','VIP xona','Konsultatsiya'],popular:false},
+  ];
+  container.innerHTML=`
+  <div class="sns-app">
+    <div class="sns-hero">
+      <div class="sns-nav">
+        <div class="logo" style="color:#fff;font-family:'Syne',sans-serif;font-size:16px;font-weight:800">Sensorika<span style="color:#7df3d0">.</span></div>
+        <div class="sns-nav-links">
+          <a>Xizmatlar</a><a>Narxlar</a><a>Fikrlar</a>
+        </div>
+      </div>
+      <div class="sns-h1">His et.<br><em>Tushun.</em><br>Yaxshilan.</div>
+      <p class="sns-hp">Sensorika — hissiy qabul qilish va tana ongini uyg'otuvchi wellness studio</p>
+      <div class="sns-hero-btns">
+        <button class="sns-btn-p"><i class="bi bi-calendar-check"></i> Seans band qilish</button>
+        <button class="sns-btn-s"><i class="bi bi-play-circle"></i> Ko'proq</button>
+      </div>
+    </div>
+    <div class="sns-body">
+      <div class="sns-section-title"><i class="bi bi-grid-3x3-gap"></i>Xizmatlar</div>
+      <div class="sns-services">
+        ${SERVICES.map(s=>`
+          <div class="sns-scard">
+            <span class="sns-scard-icon">${s.icon}</span>
+            <h4>${s.name}</h4>
+            <p>${s.desc}</p>
+          </div>`).join('')}
+      </div>
+      <div class="sns-section-title"><i class="bi bi-tag"></i>Narxlar</div>
+      <div class="sns-price-cards">
+        ${PRICING.map(p=>`
+          <div class="sns-pc ${p.popular?'popular':''}">
+            ${p.popular?'<div class="sns-pc-badge">⭐ Mashhur</div>':'<div style="height:24px"></div>'}
+            <h4>${p.name}</h4>
+            <div class="price">${p.price}<span>/${p.per}</span></div>
+            <ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+            <button class="btn-sns">Band qilish</button>
+          </div>`).join('')}
+      </div>
+      <div class="sns-section-title"><i class="bi bi-chat-quote"></i>Mijozlar fikri</div>
+      <div class="sns-testimonials">
+        <div class="sns-tc"><p>"Flotatsiya seansidan keyin hayotimda birinchi marta haqiqiy tinchlikni his qildim. Tavsiya qilaman!"</p><div class="sns-tc-name">— Malika T., Toshkent</div></div>
+        <div class="sns-tc"><p>"Aromaterapi kursi boshlangandan beri uyqum yaxshilandi. Juda professionallar bilan ishlash zavqli."</p><div class="sns-tc-name">— Jasur R., Samarqand</div></div>
+        <div class="sns-tc"><p>"Ovoz terapiyasi seanssi menga o'zim kutmagan narsalarni tushunishga yordam berdi."</p><div class="sns-tc-name">— Nilufar K., Toshkent</div></div>
+        <div class="sns-tc"><p>"Oylik paket juda arzon tushdi. Har haftada boraman, hammaga maslahat beraman."</p><div class="sns-tc-name">— Bobur A., Toshkent</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════
+   6. CONTACT LIST
+════════════════════════════════════ */
+function renderCL(container){
+  let contacts=JSON.parse(localStorage.getItem('ir_contacts')||'[]');
+  let search='';let editId=null;let showForm=false;
+  function saveContacts(){localStorage.setItem('ir_contacts',JSON.stringify(contacts))}
+  function getInitials(n){return n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?'}
+  const COLORS=['#5b4af7','#16a34a','#dc2626','#f5a623','#0077b5','#2aabee','#7c3aed','#db2777'];
+  function getColor(id){return COLORS[id%COLORS.length]}
+  function render(){
+    const filtered=contacts.filter(c=>{
+      const q=search.toLowerCase();
+      return c.name.toLowerCase().includes(q)||c.phone.includes(q)||c.email.toLowerCase().includes(q);
+    });
+    container.innerHTML=`
+    <div class="cl-app">
+      <h2>Contact List</h2>
+      <p class="cl-sub">Kontaktlaringizni saqlang va boshqaring</p>
+      <div class="cl-search-row">
+        <input class="cl-search" type="text" placeholder="Qidirish (ism, telefon, email)..." value="${search}" oninput="window._clSearch(this.value)">
+        <button class="btn-cl-add" onclick="window._clShowForm()"><i class="bi bi-person-plus"></i> Qo'shish</button>
+      </div>
+      <div class="cl-form ${showForm?'show':''}">
+        <div class="cl-form-title">${editId?'Kontaktni tahrirlash':'Yangi kontakt qo\'shish'}</div>
+        <div class="cl-form-row">
+          <div class="ff"><label>To'liq ism *</label><input type="text" id="cl-fname" placeholder="Isroil Ravsanov"></div>
+          <div class="ff"><label>Telefon</label><input type="text" id="cl-fphone" placeholder="+998 90 000 00 00"></div>
+        </div>
+        <div class="cl-form-row">
+          <div class="ff"><label>Email</label><input type="email" id="cl-femail" placeholder="isroil@email.com"></div>
+          <div class="ff"><label>Kompaniya</label><input type="text" id="cl-fcomp" placeholder="Kompaniya nomi"></div>
+        </div>
+        <div class="cl-form-btns">
+          <button class="btn-cl-save" onclick="window._clSave()"><i class="bi bi-check-lg"></i> Saqlash</button>
+          <button class="btn-cl-cancel" onclick="window._clCancel()">Bekor</button>
+        </div>
+      </div>
+      <div class="cl-count">${filtered.length} ta kontakt</div>
+      <div class="cl-list">
+        ${filtered.length?filtered.map(c=>`
+          <div class="cl-item">
+            <div class="cl-avatar" style="background:${getColor(c.id)}20;color:${getColor(c.id)}">${getInitials(c.name)}</div>
+            <div class="cl-info">
+              <div class="cl-name">${c.name}</div>
+              <div class="cl-detail">
+                ${c.phone?`<span><i class="bi bi-telephone"></i>${c.phone}</span>`:''}
+                ${c.email?`<span><i class="bi bi-envelope"></i>${c.email}</span>`:''}
+                ${c.company?`<span><i class="bi bi-building"></i>${c.company}</span>`:''}
+              </div>
+            </div>
+            <div class="cl-actions">
+              <button class="btn-cl-edit" onclick="window._clEdit(${c.id})"><i class="bi bi-pencil"></i></button>
+              <button class="btn-cl-del" onclick="window._clDel(${c.id})"><i class="bi bi-trash3"></i></button>
+            </div>
+          </div>`).join(''):`<div class="cl-empty"><i class="bi bi-person-slash"></i>${search?'Topilmadi':'Kontakt yo\'q'}</div>`}
+      </div>
+    </div>`;
+    if(editId){
+      const c=contacts.find(x=>x.id===editId);if(c){
+        document.getElementById('cl-fname').value=c.name;
+        document.getElementById('cl-fphone').value=c.phone||'';
+        document.getElementById('cl-femail').value=c.email||'';
+        document.getElementById('cl-fcomp').value=c.company||'';
+      }
+    }
+  }
+  window._clSearch=(v)=>{search=v;render()};
+  window._clShowForm=()=>{showForm=true;editId=null;render();document.getElementById('cl-fname').focus()};
+  window._clCancel=()=>{showForm=false;editId=null;render()};
+  window._clSave=()=>{
+    const name=document.getElementById('cl-fname').value.trim();
+    if(!name)return;
+    const phone=document.getElementById('cl-fphone').value.trim();
+    const email=document.getElementById('cl-femail').value.trim();
+    const company=document.getElementById('cl-fcomp').value.trim();
+    if(editId){contacts=contacts.map(c=>c.id===editId?{...c,name,phone,email,company}:c);}
+    else{contacts.push({id:Date.now(),name,phone,email,company});}
+    saveContacts();showForm=false;editId=null;render();
+  };
+  window._clEdit=(id)=>{editId=id;showForm=true;render()};
+  window._clDel=(id)=>{if(confirm("O'chirilsinmi?")){{contacts=contacts.filter(c=>c.id!==id);saveContacts();render()}}};
+  render();
+}
+
+/* ═══════════════════════════════════
+   ADMIN
+════════════════════════════════════ */
+let adminLoggedIn=false,editingId=null;
+const DEFAULT_PROJS=[
+  {id:1,name:'Todo List',desc:'Vazifalar boshqaruvchi ilova',tags:'HTML, CSS, JavaScript',link:'#',date:'Aprel 2025'},
+  {id:2,name:'Nush Restoran',desc:'Restoran veb-sayti',tags:'HTML, CSS, JavaScript',link:'#',date:'Mart 2025'},
+  {id:3,name:'Kalkulyator',desc:'To\'liq ishlaydigan kalkulyator',tags:'HTML, CSS, JavaScript',link:'#',date:'Fevral 2025'},
+  {id:4,name:'Tosh-Qaychi-Qog\'oz',desc:'RPS o\'yini',tags:'HTML, CSS, JavaScript',link:'#',date:'Yanvar 2025'},
+  {id:5,name:'Sensorika',desc:'Wellness studio sayti',tags:'HTML, CSS, JavaScript',link:'#',date:'Dekabr 2024'},
+  {id:6,name:'Contact List',desc:'Kontaktlar boshqaruvi',tags:'HTML, CSS, JavaScript',link:'#',date:'Noyabr 2024'},
+];
+function getProjects(){try{const s=localStorage.getItem('ir_pf_projs');return s?JSON.parse(s):DEFAULT_PROJS}catch{return DEFAULT_PROJS}}
+function saveProjects(p){try{localStorage.setItem('ir_pf_projs',JSON.stringify(p))}catch{}}
+function openAdminOverlay(){
+  document.getElementById('admin-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  adminLoggedIn?showAdminPanel():showLoginBox();
+}
+function showLoginBox(){
+  document.getElementById('login-box').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('login-err').classList.remove('show');
+  document.getElementById('adm-user').value='';document.getElementById('adm-pass').value='';
+}
+function showAdminPanel(){
+  document.getElementById('login-box').style.display='none';
+  document.getElementById('admin-panel').style.display='flex';
+  renderAdminList();
+}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin()});
+function doLogin(){
+  const u=document.getElementById('adm-user').value.trim();
+  const p=document.getElementById('adm-pass').value;
+  if(u==='admin'&&p==='isroil2025'){adminLoggedIn=true;showAdminPanel()}
+  else{document.getElementById('login-err').classList.add('show');document.getElementById('adm-pass').value=''}
+}
+document.getElementById('adm-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('adm-user').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+function renderAdminList(){
+  const list=document.getElementById('ap-list');
+  const ps=getProjects();
+  if(!ps.length){list.innerHTML='<p style="color:var(--muted);font-family:\'DM Mono\',monospace;font-size:12px;padding:10px 0">Loyihalar yo\'q</p>';return}
+  list.innerHTML=ps.map(p=>`
+    <div class="ap-proj-item">
+      <div class="ap-proj-info">
+        <div class="ap-proj-name"><i class="bi bi-folder2" style="color:var(--accent);margin-right:6px"></i>${p.name}</div>
+        <div class="ap-proj-tags">${p.tags.split(',').map(t=>`<span class="tag">${t.trim()}</span>`).join('')}</div>
+      </div>
+      <div class="ap-proj-actions">
+        <button class="btn-edit" onclick="editProject(${p.id})"><i class="bi bi-pencil"></i> O'zgartirish</button>
+        <button class="btn-del" onclick="deleteProject(${p.id})"><i class="bi bi-trash3"></i> O'chirish</button>
+      </div>
+    </div>`).join('');
+}
+function showAddForm(){
+  editingId=null;document.getElementById('ap-form-title').textContent="Yangi loyiha";
+  ['f-pname','f-pdesc','f-ptags','f-plink','f-pdate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ap-form').classList.add('show');document.getElementById('f-pname').focus();
+}
+function editProject(id){
+  const p=getProjects().find(x=>x.id===id);if(!p)return;
+  editingId=id;document.getElementById('ap-form-title').textContent='Loyihani tahrirlash';
+  document.getElementById('f-pname').value=p.name;document.getElementById('f-pdesc').value=p.desc;
+  document.getElementById('f-ptags').value=p.tags;document.getElementById('f-plink').value=p.link||'';
+  document.getElementById('f-pdate').value=p.date||'';
+  document.getElementById('ap-form').classList.add('show');document.getElementById('f-pname').focus();
+}
+function cancelForm(){document.getElementById('ap-form').classList.remove('show');editingId=null}
+function saveProject(){
+  const name=document.getElementById('f-pname').value.trim();
+  const desc=document.getElementById('f-pdesc').value.trim();
+  const tags=document.getElementById('f-ptags').value.trim();
+  const link=document.getElementById('f-plink').value.trim();
+  const date=document.getElementById('f-pdate').value.trim();
+  if(!name||!tags){alert('Ism va texnologiyalar majburiy!');return}
+  let ps=getProjects();
+  if(editingId)ps=ps.map(p=>p.id===editingId?{...p,name,desc,tags,link,date}:p);
+  else{const nid=ps.length?Math.max(...ps.map(x=>x.id))+1:1;ps.push({id:nid,name,desc,tags,link,date})}
+  saveProjects(ps);cancelForm();renderAdminList();
+}
+function deleteProject(id){if(!confirm("O'chirilsinmi?"))return;saveProjects(getProjects().filter(p=>p.id!==id));renderAdminList()}
+
+/* ── DARK / LIGHT MODE ── */
+function toggleTheme(){
+  const html = document.documentElement;
+  const icon = document.getElementById('theme-icon');
+  if(html.getAttribute('data-theme') === 'dark'){
+    html.removeAttribute('data-theme');
+    icon.className = 'bi bi-moon-fill';
+    localStorage.setItem('pf_theme','light');
+  } else {
+    html.setAttribute('data-theme','dark');
+    icon.className = 'bi bi-sun-fill';
+    localStorage.setItem('pf_theme','dark');
+  }
+}
+// Sahifa ochilganda saqlangan rejimni qo'llash
+(function(){
+  const saved = localStorage.getItem('pf_theme');
+  if(saved === 'dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    const icon = document.getElementById('theme-icon');
+    if(icon) icon.className = 'bi bi-sun-fill';
+  }
+})();
+</script>
+</body>
+</html>
